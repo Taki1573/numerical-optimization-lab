@@ -1,6 +1,12 @@
 {
   "schema_version": 1,
-  "agreement": "proposed_pending_B_confirmation",
+  "agreement": "confirmed_by_A_and_B",
+  "agreement_record": {
+    "date": "2026-11-30",
+    "reported_by": "A",
+    "settings_base_commit": "97f947223bf29c5d457280f69e0ae55c5c5a0a98",
+    "note": "成员 A 转达：A 与 B 均已明确确认采用本版本的实验设置。"
+  },
   "dimension": 10,
   "initial_points": {
     "rosenbrock": {

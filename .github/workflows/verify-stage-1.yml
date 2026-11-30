@@ -1,4 +1,4 @@
-name: Verify stage 1 benchmarks
+name: Verify stage 1
 on:
   push:
     branches: [main]
@@ -13,7 +13,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Run the benchmark and gradient checks
+      - name: Check benchmarks, constraints, records and handoff
         run: |
           python3 -B -m unittest discover -s tests -v
-          python3 -B verify_stage1.py
+          python3 -B verify_stage1.py --output "$RUNNER_TEMP/stage1-verification.json"
+          python3 -B verify_member_b_stage1.py --output "$RUNNER_TEMP/member-b-stage1-verification.json"

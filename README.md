@@ -1,6 +1,8 @@
-# 数值最优化课程作业 · 成员 A 第一阶段
+# 数值最优化课程作业 · 第一阶段
 
-这份交付包提供十维 Rosenbrock、Rastrigin 目标函数及其解析梯度，并给出可复核的方向导数验证。成员 B 可以直接导入相同的函数，开展后续算法对比。实验设置已写成提案，等待 B 确认。
+A 提供十维 Rosenbrock、Rastrigin 及其解析梯度。B 提交了式（1.3）的二维约束模型。两者共用 Rosenbrock 实现，正式实验共用一份结果表。2026 年 11 月 30 日，成员 A 转达双方已明确确认仓库现有的实验配置。
+
+[查看阶段一联合验收记录](docs/member_b_stage1.md) · [下载空白结果表](results/experiment-template.csv) · [查看共同配置](configs/experiments.json)
 
 ## 从仓库根目录复跑
 
@@ -9,9 +11,10 @@
 ```sh
 python3 -B -m unittest discover -s tests -v
 python3 -B verify_stage1.py
+python3 -B verify_member_b_stage1.py
 ```
 
-第一条命令运行 7 项测试，覆盖手算特例、输入检查和十维导数核对。第二条命令重新生成 [逐项验证结果](results/stage1-verification.json)，在终端打印汇总。使用 `--output 文件名` 可将复跑数据另存。任一核对失败会返回非零退出码。
+第一条命令运行全部模型和结果表测试。后两条命令分别生成 [A 的极小点与方向导数结果](results/stage1-verification.json) 和 [B 的模型与 A/B 交接结果](results/member-b-stage1-verification.json)。两份验证脚本都支持 `--output 文件名`，核对失败时返回非零退出码。
 
 ## 函数和解析梯度
 
@@ -47,12 +50,12 @@ $$
 
 ## 交接与署名
 
-[实验配置](configs/experiments.json) 包含共同初始点、预算、停止条件及结果字段。[交接说明](HANDOFF.md) 给出导入示例、计数口径和待双方确认事项。
+[实验配置](configs/experiments.json) 包含共同初始点、预算、停止条件及结果字段。[交接说明](HANDOFF.md) 给出导入示例、计数口径及配置确认记录。
 
-阶段一的代码、测试、配置和说明由 Codex 协助编写并运行。A 可在复跑后补记本人复核的公式、修改内容、遇到的问题和对应提交。B 确认共同配置后可补记确认位置与版本。报告末尾按实际完成情况填写“成员—承担任务—实际成果”。
+成员 A 的函数、测试和配置由 Codex 协助编写并运行。成员 B 的原始提交包含约束模型、测试及起点数值记录。成员 A 请求 Codex 复核两者的衔接，补齐结果表、违反量计算和自动验证。各项变更可从 Git 历史追溯。
 
 ## 与协作台同步
 
 [迭代间协作台](https://optima-duo-studio-26.neatspruce33.chatgpt.site) 打开期间会定期读取本公开仓库的 `main` 分支。“GitHub 成果库”中的短提交编号可打开对应版本。任务卡里的验收链接固定到当次验证的结果，方便日后复核。两位成员在协作台维护任务分工和打卡状态。
 
-推送到 `main` 后，GitHub Actions 会在独立环境中执行上面的两条复跑命令。可在[自动验证记录](https://github.com/Taki1573/numerical-optimization-lab/actions/workflows/verify-stage-1.yml)中查看每次运行。
+推送到 `main` 后，GitHub Actions 会在独立环境中执行上述单元测试和两个验证脚本。可在[自动验证记录](https://github.com/Taki1573/numerical-optimization-lab/actions/workflows/verify-stage-1.yml)中查看每次运行。

@@ -1,0 +1,370 @@
+{
+  "model_checks": [
+    {
+      "case": "lower_endpoint",
+      "point": [
+        0.3333333333333333,
+        0.33333333333333337
+      ],
+      "objective": 5.382716049382718,
+      "inequality_slacks": [
+        0.0,
+        0.5555555555555556,
+        1.2222222222222223
+      ],
+      "equality_residual": 0.0,
+      "bound_slacks": [
+        0.3333333333333333,
+        0.6666666666666667,
+        0.8333333333333334,
+        1.6666666666666665
+      ],
+      "max_violation": 0.0,
+      "expected_feasible": true,
+      "passed": true
+    },
+    {
+      "case": "feasible_reference",
+      "point": [
+        0.5,
+        0.0
+      ],
+      "objective": 6.5,
+      "inequality_slacks": [
+        0.5,
+        0.75,
+        0.75
+      ],
+      "equality_residual": 0.0,
+      "bound_slacks": [
+        0.5,
+        0.5,
+        0.5,
+        2.0
+      ],
+      "max_violation": 0.0,
+      "expected_feasible": true,
+      "passed": true
+    },
+    {
+      "case": "upper_endpoint",
+      "point": [
+        0.7320508075688772,
+        -0.4641016151377544
+      ],
+      "objective": 100.07179676972441,
+      "inequality_slacks": [
+        1.1961524227066316,
+        0.9282032302755091,
+        3.3306690738754696e-16
+      ],
+      "equality_residual": 0.0,
+      "bound_slacks": [
+        0.7320508075688772,
+        0.2679491924311228,
+        0.035898384862245614,
+        2.4641016151377544
+      ],
+      "max_violation": 0.0,
+      "expected_feasible": true,
+      "passed": true
+    },
+    {
+      "case": "below_lower_endpoint",
+      "point": [
+        0.3323333333333333,
+        0.33533333333333337
+      ],
+      "objective": 5.503235034667903,
+      "inequality_slacks": [
+        -0.0030000000000001137,
+        0.5542212222222223,
+        1.224887888888889
+      ],
+      "equality_residual": 0.0,
+      "bound_slacks": [
+        0.3323333333333333,
+        0.6676666666666666,
+        0.8353333333333334,
+        1.6646666666666667
+      ],
+      "max_violation": 0.0030000000000001137,
+      "expected_feasible": false,
+      "passed": true
+    },
+    {
+      "case": "above_upper_endpoint",
+      "point": [
+        0.7330508075688772,
+        -0.4661016151377544
+      ],
+      "objective": 100.76548288728746,
+      "inequality_slacks": [
+        1.1991524227066317,
+        0.9287381286603714,
+        -0.003465101615137467
+      ],
+      "equality_residual": 0.0,
+      "bound_slacks": [
+        0.7330508075688772,
+        0.2669491924311228,
+        0.03389838486224561,
+        2.466101615137754
+      ],
+      "max_violation": 0.003465101615137467,
+      "expected_feasible": false,
+      "passed": true
+    },
+    {
+      "case": "positive_equality",
+      "point": [
+        0.5,
+        0.125
+      ],
+      "objective": 1.8125,
+      "inequality_slacks": [
+        0.25,
+        0.625,
+        0.875
+      ],
+      "equality_residual": 0.125,
+      "bound_slacks": [
+        0.5,
+        0.5,
+        0.625,
+        1.875
+      ],
+      "max_violation": 0.125,
+      "expected_feasible": false,
+      "passed": true
+    },
+    {
+      "case": "negative_equality",
+      "point": [
+        0.5,
+        -0.125
+      ],
+      "objective": 14.3125,
+      "inequality_slacks": [
+        0.75,
+        0.875,
+        0.625
+      ],
+      "equality_residual": -0.125,
+      "bound_slacks": [
+        0.5,
+        0.5,
+        0.375,
+        2.125
+      ],
+      "max_violation": 0.125,
+      "expected_feasible": false,
+      "passed": true
+    },
+    {
+      "case": "x0_below_bound",
+      "point": [
+        -0.125,
+        0.0
+      ],
+      "objective": 1.2900390625,
+      "inequality_slacks": [
+        1.125,
+        0.984375,
+        0.984375
+      ],
+      "equality_residual": -1.25,
+      "bound_slacks": [
+        -0.125,
+        1.125,
+        0.5,
+        2.0
+      ],
+      "max_violation": 1.25,
+      "expected_feasible": false,
+      "passed": true
+    },
+    {
+      "case": "x0_above_bound",
+      "point": [
+        1.125,
+        0.0
+      ],
+      "objective": 160.1962890625,
+      "inequality_slacks": [
+        -0.125,
+        -0.265625,
+        -0.265625
+      ],
+      "equality_residual": 1.25,
+      "bound_slacks": [
+        1.125,
+        -0.125,
+        0.5,
+        2.0
+      ],
+      "max_violation": 1.25,
+      "expected_feasible": false,
+      "passed": true
+    },
+    {
+      "case": "x1_below_bound",
+      "point": [
+        0.5,
+        -0.625
+      ],
+      "objective": 76.8125,
+      "inequality_slacks": [
+        1.75,
+        1.375,
+        0.125
+      ],
+      "equality_residual": -0.625,
+      "bound_slacks": [
+        0.5,
+        0.5,
+        -0.125,
+        2.625
+      ],
+      "max_violation": 0.625,
+      "expected_feasible": false,
+      "passed": true
+    },
+    {
+      "case": "x1_above_bound",
+      "point": [
+        0.5,
+        2.125
+      ],
+      "objective": 351.8125,
+      "inequality_slacks": [
+        -3.75,
+        -1.375,
+        2.875
+      ],
+      "equality_residual": 2.125,
+      "bound_slacks": [
+        0.5,
+        0.5,
+        2.625,
+        -0.125
+      ],
+      "max_violation": 3.75,
+      "expected_feasible": false,
+      "passed": true
+    }
+  ],
+  "handoff_checks": [
+    {
+      "function": "rosenbrock",
+      "start": "primary",
+      "point": [
+        -1.2,
+        1.0,
+        -1.2,
+        1.0,
+        -1.2,
+        1.0,
+        -1.2,
+        1.0,
+        -1.2,
+        1.0
+      ],
+      "objective": 2057.0,
+      "gradient_inf": 792.0000000000001,
+      "handoff_display": [
+        "2057",
+        "792"
+      ],
+      "saved_coordinates_passed": 10,
+      "coordinates_total": 10,
+      "largest_saved_difference_error": 6.957122877793154e-08,
+      "passed": true
+    },
+    {
+      "function": "rosenbrock",
+      "start": "secondary",
+      "point": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "objective": 9.0,
+      "gradient_inf": 2.0,
+      "handoff_display": [
+        "9",
+        "2"
+      ],
+      "saved_coordinates_passed": 10,
+      "coordinates_total": 10,
+      "largest_saved_difference_error": 1.3102408047416247e-11,
+      "passed": true
+    },
+    {
+      "function": "rastrigin",
+      "start": "primary",
+      "point": [
+        -1.25,
+        1.4,
+        -1.25,
+        1.4,
+        -1.25,
+        1.4,
+        -1.25,
+        1.4,
+        -1.25,
+        1.4
+      ],
+      "objective": 158.06334971874736,
+      "gradient_inf": 65.33185307179586,
+      "handoff_display": [
+        "158.063350",
+        "65.331853"
+      ],
+      "saved_coordinates_passed": 10,
+      "coordinates_total": 10,
+      "largest_saved_difference_error": 4.0670542489351647e-08,
+      "passed": true
+    },
+    {
+      "function": "rastrigin",
+      "start": "secondary",
+      "point": [
+        -0.18,
+        0.21,
+        -0.18,
+        0.21,
+        -0.18,
+        0.21,
+        -0.18,
+        0.21,
+        -0.18,
+        0.21
+      ],
+      "objective": 66.65904106350362,
+      "gradient_inf": 61.277874867849725,
+      "handoff_display": [
+        "66.659041",
+        "61.277875"
+      ],
+      "saved_coordinates_passed": 10,
+      "coordinates_total": 10,
+      "largest_saved_difference_error": 4.016874299850315e-08,
+      "passed": true
+    }
+  ],
+  "summary": {
+    "model_passed": 11,
+    "model_total": 11,
+    "starts_passed": 4,
+    "starts_total": 4,
+    "passed": true
+  }
+}

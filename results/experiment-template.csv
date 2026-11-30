@@ -1,0 +1,1 @@
+case_id,function,dimension,start_id,x0,method,gradient_mode,step_mode,parameters,x_final,f_final,grad_inf_final,nit,nfev,ngev,nhev,stop_reason,native_success,stationary_postcheck,inequality_slacks,equality_residual,bound_slacks,max_violation
