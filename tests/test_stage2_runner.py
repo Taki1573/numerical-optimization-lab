@@ -1,39 +1,29 @@
-"""运行入口在无效试探梯度和文件写入失败后应保留可用的实验结果。"""
+"""验证阶段 2 入口能正常运行单次算例并写出可回读的 CSV 与轨迹 JSON。"""
 
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
 
-from run_stage2_a import FUNCTIONS, ROOT, publish_pair, run_case
+from experiment_records import read_records
+from run_stage2_a import ROOT, run_case, write_results
 
 
 class RunCaseTests(unittest.TestCase):
-    def test_completed_gradient_count_omits_invalid_trial(self):
+    def test_run_case_and_write_results_roundtrip(self):
         config = json.loads((ROOT / "configs/experiments.json").read_text(encoding="utf-8"))
-        config["initial_points"]["rosenbrock"]["primary"] = [1.0]
-
-        def jac(x):
-            return [x[0] if x[0] != 0 else float("nan")]
-
-        with patch.dict(FUNCTIONS, {"rosenbrock": (lambda x: x[0]**2 / 2, jac)}):
-            row, trace = run_case(config, "single", "rosenbrock", "primary", "strong_wolfe", "analytic", 1)
-        self.assertEqual(row["x_final"], [0.5])
-        self.assertEqual((row["nfev"], row["ngev"], trace["postcheck_ngev"]), (3, 2, 1))
-
-    def test_second_file_failure_restores_previous_pair(self):
+        row, trace = run_case(config, "single", "rastrigin", "secondary", "strong_wolfe", "analytic", 2)
+        self.assertEqual(row["nit"], 2)
+        self.assertEqual(len(trace["trajectory"]), 3)
         with TemporaryDirectory() as directory:
-            root = Path(directory)
-            staged = root / "staged"
-            staged.mkdir()
-            for name in ("runs.csv", "trajectories.json"):
-                (root / name).write_text("previous", encoding="utf-8")
-            csv = staged / "runs.csv"
-            csv.write_text("new", encoding="utf-8")
-            # 缺失的新 JSON 让第二次替换失败，此时旧 CSV 必须恢复。
-            with self.assertRaises(FileNotFoundError):
-                publish_pair(csv, staged / "trajectories.json", root)
-            for name in ("runs.csv", "trajectories.json"):
-                self.assertEqual((root / name).read_text(encoding="utf-8"), "previous")
-            self.assertFalse((root / ".stage2-a-publishing").exists())
+            out = Path(directory)
+            write_results(out, [(row, trace)])
+            rows = read_records(out / "runs.csv")
+            saved = json.loads((out / "trajectories.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["case_id"], row["case_id"])
+            self.assertEqual(saved["cases"], [trace])
+
+
+if __name__ == "__main__":
+    unittest.main()

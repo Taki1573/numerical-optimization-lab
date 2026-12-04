@@ -1,18 +1,11 @@
 """式 (1.3) 的二维约束 Rosenbrock 模型。松弛量非负表示满足该约束。"""
-
-from math import isfinite
-
 from benchmarks import rosenbrock
-
 
 BOUNDS = ((0.0, 1.0), (-0.5, 2.0))
 
-
 def _point(x):
-    """只接收两个有限实数，同时支持只能读取一次的迭代器。"""
+    """解包二维坐标并转为浮点数，同时支持只能读取一次的迭代器。"""
     x_0, x_1 = x
-    if not all(isfinite(value) for value in (x_0, x_1)):
-        raise ValueError("式 (1.3) 的两个坐标都必须是有限实数")
     return float(x_0), float(x_1)
 
 

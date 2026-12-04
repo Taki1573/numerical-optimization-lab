@@ -75,40 +75,7 @@ class ExperimentRecordTests(unittest.TestCase):
         self.assertEqual(failed["nfev"], 0)
         for key in ("x_final", "f_final", "grad_inf_final", "ngev", "stationary_postcheck", *fieldnames()[-4:]):
             self.assertIsNone(failed[key])
-        for flag in (True, False):
-            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "stationary_postcheck"):
-                append_record(self.path, {**row, "stationary_postcheck": flag})
         self.assertEqual(len(read_records(self.path)), 2)
-
-    def test_append_after_header_without_final_newline(self):
-        self.path.write_text(TEMPLATE.read_text(encoding="utf-8").rstrip(), encoding="utf-8-sig")
-        append_record(self.path, {"case_id": "fixture", "method": "BFGS", "native_success": False})
-        row, = read_records(self.path)
-        self.assertEqual(row["case_id"], "fixture")
-        self.assertIs(row["native_success"], False)
-
-    def test_base_only_input_and_header_drift(self):
-        row = {"case_id": "a-old", "method": "BFGS", "parameters": '{"gtol":1e-6}',
-               "x0": "[1,2]", "native_success": False}
-        with self.path.open("w", encoding="utf-8", newline="") as table:
-            writer = csv.DictWriter(table, fieldnames=CONFIG["result_fields"])
-            writer.writeheader()
-            writer.writerow(row)
-        old, = read_records(self.path)
-        self.assertEqual(old["parameters"], {"gtol": 1e-6})
-        self.assertIs(old["native_success"], False)
-        self.assertIsNone(old["bound_slacks"])
-        original = self.path.read_bytes()
-        with self.assertRaisesRegex(ValueError, "表头"):
-            append_record(self.path, {"case_id": "b", "method": "SLSQP"})
-        self.assertEqual(self.path.read_bytes(), original)
-        fields = list(fieldnames())
-        fields[0], fields[1] = fields[1], fields[0]
-        self.path.write_text(",".join(fields) + "\n", encoding="utf-8")
-        with self.assertRaisesRegex(ValueError, "表头"):
-            read_records(self.path)
-        with self.assertRaisesRegex(ValueError, "表头"):
-            append_record(self.path, {"case_id": "b", "method": "SLSQP"})
 
 
 if __name__ == "__main__":

@@ -1,0 +1,42 @@
+{
+  "case_id": "slsqp-constrained-rosenbrock-feasible",
+  "function": "constrained_rosenbrock",
+  "dimension": 2,
+  "start_id": "feasible",
+  "x0": [
+    0.5,
+    0.0
+  ],
+  "method": "SLSQP",
+  "gradient_mode": "analytic",
+  "step_mode": null,
+  "parameters": {
+    "ftol": 1e-09
+  },
+  "x_final": [
+    0.4149447491702523,
+    0.17011050165949543
+  ],
+  "f_final": 0.3427175749941983,
+  "grad_inf_final": null,
+  "nit": 4,
+  "nfev": 5,
+  "ngev": 4,
+  "nhev": 0,
+  "stop_reason": "Optimization terminated successfully",
+  "native_success": true,
+  "stationary_postcheck": null,
+  "inequality_slacks": [
+    0.24483424751075678,
+    0.6577103534765409,
+    0.9979313567955318
+  ],
+  "equality_residual": 0.0,
+  "bound_slacks": [
+    0.4149447491702523,
+    0.5850552508297477,
+    0.6701105016594955,
+    1.8298894983405045
+  ],
+  "max_violation": 0.0
+}

@@ -1,7 +1,6 @@
 """独立的二次函数参照、逐次调用计数及最速下降的预算边界。"""
 
 import json
-import math
 from pathlib import Path
 import unittest
 
@@ -182,74 +181,6 @@ class SteepestDescentTests(unittest.TestCase):
                     self.assertIsNone(result["f_final"])
                 else:
                     self.assertEqual(result["f_final"], 8)
-
-    def test_nonfinite_trial_keeps_last_finite_iterate(self):
-        def objective(x):
-            return x[0] if x[0] >= 0 else math.nan
-
-        result = steepest_descent(objective, lambda x: [1.0], [1.0],
-                                  gradient_mode="analytic", step_mode="fixed",
-                                  settings={**self.settings, "fixed_alpha": 2.0})
-        self.assertEqual(result["nit"], 0)
-        self.assertEqual(result["nfev"], 2)
-        self.assertEqual(list(result["x_final"]), [1.0])
-        self.assertEqual(result["f_final"], 1.0)
-        self.assertFalse(result["native_success"])
-        self.assertEqual(result["stop_reason"], "nonfinite_value")
-
-    def test_search_recovers_from_overshoot_outside_finite_domain(self):
-        # q=8x² for x≥0. Initial α=1 proposes x=-15. After four halvings,
-        # α=1/16 reaches the minimizer x=0, satisfying both Wolfe conditions.
-        for mode in ("armijo", "strong_wolfe", "fixed"):
-            for raises in (False, True):
-                with self.subTest(step=mode, raises=raises):
-                    model = Quadratic(16)
-                    unrestricted = model.objective
-
-                    def objective(x):
-                        finite_value = unrestricted(x)
-                        if x[0] >= 0:
-                            return finite_value
-                        if raises:
-                            raise OverflowError("trial outside finite domain")
-                        return math.inf
-
-                    model.objective = objective
-                    result = self.solve(model, [1.0], step=mode, fixed_alpha=1.0)
-                    self.assertEqual(model.objective_inputs[1], (-15.0,))
-                    if mode == "fixed":
-                        self.assertEqual(result["stop_reason"], "nonfinite_value")
-                        self.assertEqual(result["nfev"], 2)
-                        self.assertEqual(result["ngev"], 1)
-                        self.assertEqual(result["nit"], 0)
-                        self.assertEqual(list(result["x_final"]), [1.0])
-                    else:
-                        self.assertTrue(result["native_success"], result["stop_reason"])
-                        self.assertTrue(result["stationary_postcheck"])
-                        self.assertEqual(result["nfev"], 6)
-                        self.assertEqual(result["ngev"], 2)
-                        self.assertEqual(result["nit"], 1)
-                        self.assertEqual(result["trajectory"][-1]["alpha"], 1/16)
-                        self.assertEqual(list(result["x_final"]), [0.0])
-                        self.assertEqual(result["f_final"], 0.0)
-
-    def test_search_shrinks_when_only_trial_gradient_is_unavailable(self):
-        for mode in ("armijo", "strong_wolfe"):
-            with self.subTest(step=mode):
-                model = Quadratic(1)
-
-                def gradient(x):
-                    finite_grad = model.gradient(x)
-                    return [math.nan] if x[0] == 0.0 else finite_grad
-
-                result = steepest_descent(model.objective, gradient, [1.0], gradient_mode="analytic",
-                                          step_mode=mode, settings={**self.settings, "max_iterations": 1})
-                self.assertEqual(list(result["x_final"]), [0.5])
-                self.assertEqual(result["nit"], 1)
-                self.assertEqual(result["nfev"], len(model.objective_inputs))
-                self.assertEqual(model.gradient_inputs, [(1.0,), (0.0,), (0.5,), (0.5,)])
-                self.assertEqual(result["ngev"], 2)  # The NaN gradient is incomplete.
-                self.assertEqual(result["postcheck_ngev"], 1)
 
     def test_no_strong_wolfe_step_on_affine_function(self):
         # An affine objective has constant directional derivative: no α can

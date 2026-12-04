@@ -1,21 +1,16 @@
-"""数值最优化课程的两个测试函数。输入为实数向量，梯度为同长度的列表。"""
+"""数值最优化课程的两个测试函数。输入为有限实数向量，梯度为同长度列表。"""
 
 from collections.abc import Iterable
-from math import fsum, isfinite, pi, sin
+from math import fsum, pi, sin
 
 
-def _vector(x: Iterable[float], min_dimension: int) -> tuple[float, ...]:
-    """先复制并校验输入，调用目标与梯度均不会改动求解器的当前点。"""
-    values = tuple(float(value) for value in x)
-    if len(values) < min_dimension:
-        raise ValueError(f"输入向量至少需要 {min_dimension} 维")
-    if not all(isfinite(value) for value in values):
-        raise ValueError("坐标必须是有限实数")
-    return values
+def _vector(x: Iterable[float]) -> tuple[float, ...]:
+    """复制为浮点元组，避免修改调用方传入的向量；约定输入维度合法且全为有限实数。"""
+    return tuple(float(value) for value in x)
 
 
 def rosenbrock(x: Iterable[float]) -> float:
-    values = _vector(x, 2)
+    values = _vector(x)
     return fsum(
         100 * (right - left**2) ** 2 + (1 - left) ** 2
         for left, right in zip(values, values[1:])
@@ -23,7 +18,7 @@ def rosenbrock(x: Iterable[float]) -> float:
 
 
 def rosenbrock_grad(x: Iterable[float]) -> list[float]:
-    values = _vector(x, 2)
+    values = _vector(x)
     gradient = [0.0] * len(values)
     # 每个相邻项各影响两个坐标；内部坐标会同时收到左右两项的贡献。
     for i, (left, right) in enumerate(zip(values, values[1:])):
@@ -34,11 +29,11 @@ def rosenbrock_grad(x: Iterable[float]) -> list[float]:
 
 
 def rastrigin(x: Iterable[float]) -> float:
-    values = _vector(x, 1)
+    values = _vector(x)
     # 10(1 − cos(2πx)) = 20 sin²(πx)，在零点附近避免相近数相减。
     return fsum(value**2 + 20 * sin(pi * value) ** 2 for value in values)
 
 
 def rastrigin_grad(x: Iterable[float]) -> list[float]:
-    values = _vector(x, 1)
+    values = _vector(x)
     return [2 * value + 20 * pi * sin(2 * pi * value) for value in values]
