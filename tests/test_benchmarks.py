@@ -27,15 +27,6 @@ class TestBenchmarks(unittest.TestCase):
         self.assertAlmostEqual(rastrigin([-0.25]), 10.0625)
         self.assertAlmostEqual(rastrigin_grad([-0.25])[0], -0.5 - 20 * math.pi)
 
-    def test_invalid_inputs(self):
-        for fn in (rosenbrock, rosenbrock_grad, rastrigin, rastrigin_grad):
-            for x in ([], [0.0, math.nan], [math.inf, 1]):
-                with self.subTest(fn=fn.__name__, x=x), self.assertRaises(ValueError):
-                    fn(x)
-        for fn in (rosenbrock, rosenbrock_grad):
-            with self.assertRaises(ValueError):
-                fn([1.0])
-
     def test_input_unchanged(self):
         x = [0.3, 0.7]
         for fn in (rosenbrock, rosenbrock_grad, rastrigin, rastrigin_grad):

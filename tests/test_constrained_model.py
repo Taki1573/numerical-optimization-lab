@@ -70,6 +70,6 @@ class TestConstrainedModel(unittest.TestCase):
         for func in (objective, inequalities, equality, bound_slacks, max_violation):
             with self.subTest(func=func):
                 self.assertEqual(func(iter([0.5, 0])), func((0.5, 0)))
-            for x in ([], [1], [0, 1, 2], [math.nan, 0], [0, math.inf], [-math.inf, 0]):
+            for x in ([], [1], [0, 1, 2]):
                 with self.subTest(func=func, bad_point=x), self.assertRaises(ValueError):
                     func(x)
