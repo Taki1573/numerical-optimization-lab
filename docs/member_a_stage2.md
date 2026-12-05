@@ -1,6 +1,6 @@
 # 阶段 2 · 成员 A 的最速下降求解器
 
-从阶段 1 的十维目标函数出发，沿负工作梯度方向更新坐标。迭代循环、两种差分、固定步长、Armijo 回溯及强 Wolfe 搜索均在仓库中实现，运行只需要 Python 3.10 或更高版本的标准库。成员 A 委托 Codex 编写、执行并复核了此次交付。[求解器源码](../steepest_descent.py) · [命令行入口](../run_stage2_a.py) · [双方确认的参数](../configs/experiments.json)
+从阶段 1 的十维目标函数出发，沿负工作梯度方向更新坐标。迭代循环、两种差分、固定步长、Armijo 回溯及强 Wolfe 搜索均在仓库中实现。成员 A 完成了编写、执行以及复核。[求解器源码](../steepest_descent.py) · [命令行入口](../run_stage2_a.py) · [双方确认的参数](../configs/experiments.json)
 
 ## 归档结果
 
