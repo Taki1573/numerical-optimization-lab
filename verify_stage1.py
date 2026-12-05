@@ -14,7 +14,6 @@ PROBLEMS = {
     "rastrigin": (benchmarks.rastrigin, benchmarks.rastrigin_grad),
 }
 # 误差判据使用绝对项与相对项，适用于小方向导数和大方向导数。
-STEP = 1e-5
 ATOL = 2e-7
 RTOL = 2e-7
 
@@ -35,11 +34,11 @@ def directions(n: int) -> dict[str, list[float]]:
 
 
 def derivative_check(
-    fun: Callable, grad: list[float], x: list[float], direction: list[float]
+    fun: Callable, grad: list[float], x: list[float], direction: list[float], step: float
 ) -> dict:
-    plus = [value + STEP * v for value, v in zip(x, direction)]
-    minus = [value - STEP * v for value, v in zip(x, direction)]
-    finite_difference = (fun(plus) - fun(minus)) / (2 * STEP)
+    plus = [value + step * v for value, v in zip(x, direction)]
+    minus = [value - step * v for value, v in zip(x, direction)]
+    finite_difference = (fun(plus) - fun(minus)) / (2 * step)
     analytic = fsum(g * v for g, v in zip(grad, direction))
     absolute_error = abs(analytic - finite_difference)
     allowed_error = ATOL + RTOL * max(abs(analytic), abs(finite_difference))
@@ -54,6 +53,9 @@ def derivative_check(
 
 def verify(config: dict) -> dict:
     n = config["dimension"]
+    # 用高精度档的基础步长沿单位方向做中心差分，各方向共用同一扰动长度。
+    step = config["derivative_experiment"]["high"]["relative_step"]
+    unit_directions = directions(n)
     checks = []
     minimum_checks = []
     for name, (fun, grad) in PROBLEMS.items():
@@ -69,14 +71,14 @@ def verify(config: dict) -> dict:
                   "asymmetric": [round((j - 4) * 0.173 + 0.11, 3) for j in range(n)]}
         for point_id, point in points.items():
             gradient = grad(point)
-            for label, v in directions(n).items():
+            for label, v in unit_directions.items():
                 checks.append({
                     "function": name, "point_id": point_id, "point": point,
                     "direction_id": label, "direction": v,
-                    **derivative_check(fun, gradient, point, v),
+                    **derivative_check(fun, gradient, point, v, step),
                 })
     return {
-        "dimension": n, "difference_step": STEP, "atol": ATOL, "rtol": RTOL,
+        "dimension": n, "difference_step": step, "atol": ATOL, "rtol": RTOL,
         "minimum_checks": minimum_checks,
         "directional_checks": checks,
         "summary": {

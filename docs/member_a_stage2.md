@@ -75,6 +75,8 @@ python3 -B run_stage2_a.py --verify --output-dir /tmp/stage2-a-review
 python3 -B verify_stage2_archive.py /tmp/stage2-a-review
 ```
 
-单元测试用可手算的二次函数和独立的调用计数器检查算法分支与预算退出。归档验证器按 Rosenbrock 的四次多项式截面与 Rastrigin 的三角恒等式直接计算解析及差分梯度的参照值，逐步核对坐标、目标值、工作梯度和步长条件。CI 同时校验仓库内的文件和在单独目录中新生成的结果。[单元测试](../tests/test_steepest_descent.py) · [逐步验证器](../verify_stage2_archive.py)
+按[仓库协作规范](../AGENTS.md)，前两条命令构成最小验收集合。单元测试用可手算的二次函数检查三种步长、解析与差分梯度，以及预算耗尽时的调用次数和最后一个完整迭代点。[算法测试](../tests/test_steepest_descent.py)
 
-两种自适应搜索还经过了非有限试点测试。初次试探溢出时，程序缩短步长重新判断；在测试函数上，四次折半后达到已知极小点。函数预算在差分中途耗尽的算例检验了已花费调用数和最后完整迭代点的保留。[预算与回溯测试](../tests/test_steepest_descent.py) · [计数与归档失败恢复测试](../tests/test_stage2_runner.py)
+轨迹核验直接调用 `benchmarks.py` 中的目标函数与解析梯度。数值梯度复用求解器的差分实现，逐步检查坐标更新、目标值及所选步长应满足的条件。CSV 中的 `nit` 是一次运行的接受步总数，JSON 轨迹中的 `iteration` 是从初始点 0 开始的序号。[归档核验代码](../verify_stage2_archive.py)
+
+最后两条命令将验收算例重新写入指定目录，再校验新结果。请给单次示例指定单独的输出目录，运行入口会覆盖该目录中的 `runs.csv` 和 `trajectories.json`。入口测试覆盖一次算例及其 CSV、JSON 的写入和读取。[运行入口测试](../tests/test_stage2_runner.py)
