@@ -1,5 +1,7 @@
 # 成员 A · 阶段 3 最速下降正式实验
 
+从本页各组终点继续精修后，18 组均达到解析梯度驻点阈值。[查看精修后的最终结果与追加开销](member_a_stage3_final.md)
+
 本次实验在十维 Rosenbrock 和 Rastrigin 上，分别组合 3 种步长和 3 种梯度。每个函数的 9 组都从各自的 `primary` 起点开始。运行沿用双方确认的迭代预算 20,000、目标调用预算 300,000，以及工作梯度无穷范数阈值 $10^{-6}$。[共同配置](../configs/experiments.json) · [18 组原始结果](../results/stage3-a/runs.csv)
 
 本次归档由 Codex 按成员 A 的请求执行和复核，使用[实验开始时的求解器版本](https://github.com/Taki1573/numerical-optimization-lab/tree/8adbaeaa9ab896281b88162ff1f64697bd447b3f)。
