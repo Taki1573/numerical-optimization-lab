@@ -1,0 +1,20 @@
+name: Verify member A stage 3
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage3-a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit archived calibration and all 18 formal runs
+        run: python3 -B verify_stage3_a.py
+      - name: Recalibrate and reproduce the full-budget experiments
+        run: |
+          python3 -B run_stage3_a.py --output-dir "$RUNNER_TEMP/stage3-a"
+          python3 -B verify_stage3_a.py "$RUNNER_TEMP/stage3-a"
