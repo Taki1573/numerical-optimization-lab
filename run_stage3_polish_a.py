@@ -14,7 +14,7 @@ FORMAL = ROOT / "results/stage3-a/runs.csv"
 
 def refinement_settings(config, name):
     settings = solver_settings(config, name)
-    # 精修单独计费，最多追加两份正式预算；两项梯度阈值沿用共同配置。
+    # 从正式终点开始单独计数，预算上限为正式实验的两倍，两项梯度阈值沿用共同配置。
     settings["max_iterations"] *= 2
     settings["max_objective_calls"] *= 2
     return settings
@@ -22,7 +22,7 @@ def refinement_settings(config, name):
 
 def run(config, sources, path):
     if path.resolve() == FORMAL:
-        raise ValueError("请选择独立的精修输出目录，保留正式实验输入。")
+        raise ValueError("请选择独立的最终结果目录，保留正式实验输入。")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.unlink(missing_ok=True)
     for source in sources:
@@ -64,13 +64,13 @@ def check(config, sources, rows):
         if r["nit"] == 0:
             assert x == r["x0"] and r["nfev"] == r["ngev"] == 1, case
     peak = max(r["grad_inf_final"] for r in rows)
-    print(f"已从 18 个正式终点逐一核验精修结果，最大解析梯度无穷范数 {peak:.12g}。")
+    print(f"已逐一核验 18 个最终点，最大解析梯度无穷范数 {peak:.12g}。")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=FORMAL.parent / "refined")
-    parser.add_argument("--check", action="store_true", help="核验指定目录中的已有精修记录")
+    parser.add_argument("--check", action="store_true", help="核验指定目录中的最终驻点记录")
     args = parser.parse_args()
     config = json.loads((ROOT / "configs/experiments.json").read_text(encoding="utf-8"))
     sources = read_records(FORMAL)
