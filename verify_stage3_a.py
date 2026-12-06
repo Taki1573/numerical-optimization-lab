@@ -41,8 +41,7 @@ def check_calibration(rows, config):
 
 
 def check_run(row, samples, config):
-    case, name, mode = row["case_id"], row["function"], row["gradient_mode"]
-    step = row["step_mode"]
+    case, name, mode, step = row["case_id"], row["function"], row["gradient_mode"], row["step_mode"]
     assert case == f"stage3-{name}-{step}-{mode}", case
     x0, x = row["x0"], row["x_final"]
     nit, nfev, ngev = row["nit"], row["nfev"], row["ngev"]
@@ -51,7 +50,8 @@ def check_run(row, samples, config):
     assert row["start_id"] == "primary" and x0 == config["initial_points"][name]["primary"], case
     assert len(x) == row["dimension"] == config["dimension"] and row["nhev"] == 0, case
     assert all(row[key] is None for key in fieldnames()[len(config["result_fields"]):]), case
-    probes = {"analytic": 0, "low": len(x), "high": 2*len(x)}[mode]
+    scheme = "analytic" if mode == "analytic" else config["derivative_experiment"][mode]["scheme"]
+    probes = {"analytic": 0, "forward": len(x), "central": 2*len(x)}[scheme]
     assert 0 <= nit <= settings["max_iterations"] and nit+1 <= ngev, case
     assert nit+1 + probes*ngev <= nfev <= settings["max_objective_calls"], case
     if step in ("fixed", "armijo"):

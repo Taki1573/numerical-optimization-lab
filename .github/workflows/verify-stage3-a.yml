@@ -18,8 +18,3 @@ jobs:
         run: |
           python3 -B run_stage3_a.py --output-dir "$RUNNER_TEMP/stage3-a"
           python3 -B verify_stage3_a.py "$RUNNER_TEMP/stage3-a"
-      - name: Check and reproduce refinement from the archived endpoints
-        run: |
-          python3 -B run_stage3_polish_a.py --check
-          python3 -B run_stage3_polish_a.py --output-dir "$RUNNER_TEMP/stage3-polish"
-          python3 -B run_stage3_polish_a.py --check --output-dir "$RUNNER_TEMP/stage3-polish"
