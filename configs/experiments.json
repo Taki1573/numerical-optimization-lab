@@ -41,6 +41,11 @@
     "armijo": {"initial_alpha": 1.0, "c1": 0.0001, "shrink_factor": 0.5},
     "strong_wolfe": {"c1": 0.0001, "c2": 0.9}
   },
+  "trust_region": {
+    "initial_trust_radius": 1.0,
+    "max_trust_radius": 1000.0,
+    "eta": 0.15
+  },
   "result_fields": [
     "case_id", "function", "dimension", "start_id", "x0", "method",
     "gradient_mode", "step_mode", "parameters", "x_final", "f_final",
