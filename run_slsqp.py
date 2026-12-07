@@ -24,20 +24,18 @@ def solve_slsqp(x0):
         bounds=BOUNDS, constraints=constraints, options=OPTIONS,
     )
 
-
-if __name__ == "__main__":
-    result = solve_slsqp(START)
-    # 按 configs/experiments.json + experiment_records.py 统一字段对齐；SLSQP 的 stationary_postcheck 留空
+def run_slsqp_case(start_id, x0):
+    result = solve_slsqp(x0)
     record = {
-        "case_id": "slsqp-constrained-rosenbrock-feasible",
+        "case_id": f"slsqp-constrained-rosenbrock-{start_id}",
         "function": "constrained_rosenbrock",
-        "dimension": len(START),
-        "start_id": "feasible",
-        "x0": list(START),
+        "dimension": len(x0),
+        "start_id": start_id,
+        "x0": list(x0),
         "method": "SLSQP",
         "gradient_mode": "analytic",
         "step_mode": None,
-        "parameters": OPTIONS,
+        "parameters": OPTIONS,            
         "x_final": result.x.tolist(),
         "f_final": float(result.fun),
         "grad_inf_final": None,
@@ -49,10 +47,13 @@ if __name__ == "__main__":
         "native_success": bool(result.success),
         "stationary_postcheck": None,
         **constraint_fields(result.x),
-    }
+        }
+    return record
+
+if __name__ == "__main__":
     output_path = Path(__file__).resolve().parent / "results" / "slsqp-first-run.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
-        json.dumps(record, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
+        json.dumps(run_slsqp_case("feasible", START), indent=2, ensure_ascii=False, allow_nan=False) + "\n",
         encoding="utf-8",
     )
