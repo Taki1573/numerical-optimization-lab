@@ -1,0 +1,33 @@
+name: Verify member A stage 4
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage4-a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 核实正式归档与报告中的两张误差和代价表
+        run: |
+          python -B verify_stage3_a.py
+          python -B - <<'PY'
+          from pathlib import Path
+          from subprocess import check_output
+          import sys
+
+          tables = check_output([sys.executable, "-B", "stage4_a_table.py"], text=True).strip()
+          report = Path("docs/member_a_stage4.md").read_text(encoding="utf-8")
+          assert tables in report, "报告中的表格与正式运行记录不一致"
+          PY
+      - name: 从归档采样重绘两张收敛图
+        run: |
+          python -m pip install matplotlib==3.10.1
+          python -B plot_stage4_a.py
