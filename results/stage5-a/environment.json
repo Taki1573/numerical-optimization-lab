@@ -1,0 +1,8 @@
+{
+  "source_commit": "c7e26be0e2f7ace9ad215d504bc6a0360079a7f3",
+  "config_sha256": "912d052e2a0f1e72c0db9cfbe608f0ddc86be1a19a79822910e31b0fa03cefb7",
+  "platform": "macOS-26.5-arm64-arm-64bit",
+  "python": "3.12.7",
+  "numpy": "1.26.4",
+  "scipy": "1.17.1"
+}

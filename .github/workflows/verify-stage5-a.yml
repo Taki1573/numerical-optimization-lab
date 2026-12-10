@@ -1,0 +1,24 @@
+name: Verify member A stage 5
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage5-a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 核对 A 的交叉复跑归档
+        run: python -B verify_stage5_a.py
+      - name: 在独立目录重跑八组四法对比和三组 SLSQP
+        run: |
+          python -m pip install numpy==1.26.4 scipy==1.17.1
+          python -B run_stage5_a.py --output-dir "$RUNNER_TEMP/stage5-a"
+          python -B verify_stage5_a.py "$RUNNER_TEMP/stage5-a"
